@@ -23,6 +23,7 @@ import argparse
 import json
 import re
 from pathlib import Path
+from guide_photos import with_guide_photo
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "data" / "topics_master.json"
@@ -302,7 +303,7 @@ def main():
         out_base = ROOT if verified else STAGING_DIR
         out_path = out_base / rel / "index.html"
         out_path.parent.mkdir(parents=True, exist_ok=True)
-        out_path.write_text(html, encoding="utf-8", newline="\n")
+        out_path.write_text(with_guide_photo(item["href"], html), encoding="utf-8", newline="\n")
         if verified:
             n_published += 1
         else:

@@ -5,6 +5,7 @@ import re
 from collections import defaultdict
 from datetime import date
 from pathlib import Path
+from guide_photos import with_guide_photo
 
 ROOT = Path(__file__).resolve().parent.parent
 SITE = 'https://kakegawa.enshu-lifehack.com'
@@ -135,7 +136,7 @@ def wrap_page(title, lead, href, breadcrumb, content, scripts=''):
 def write_page(href, content):
     path = ROOT / href.strip('/') / 'index.html'
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content, encoding='utf8')
+    path.write_text(with_guide_photo(href, content), encoding='utf8')
 
 
 def photo_figure(photo, caption, priority=False):
