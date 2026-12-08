@@ -47,7 +47,12 @@ for (let i = 0; i < changed.length; i += 10000) {
     method: 'POST', headers: { 'content-type': 'application/json; charset=utf-8', 'user-agent': UA },
     body: JSON.stringify({ host, key, keyLocation: `${origin}/${key}.txt`, urlList }),
   });
-  if (!r.ok && r.status !== 202) throw Error(`IndexNow HTTP ${r.status}: ${await r.text()}`);
+  if (!r.ok && r.status !== 202) {
+    const body = await r.text();
+    // A new key takes a while to be verified; keep the old snapshot and retry next run.
+    if (r.status === 403 && body.includes('SiteVerificationNotCompleted')) { console.log('IndexNow is still verifying this key — will retry on the next run.'); process.exit(0); }
+    throw Error(`IndexNow HTTP ${r.status}: ${body}`);
+  }
   console.log(`IndexNow accepted ${urlList.length} URLs (HTTP ${r.status}).`);
 }
 for (const u of changed.slice(0, 20)) console.log('  ' + u);
