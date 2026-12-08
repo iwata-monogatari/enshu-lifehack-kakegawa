@@ -6,3 +6,5 @@ node_modules/
 err.txt
 scratchpad/
 data/kakegawa_pages.json
+
+.indexnow-state/
