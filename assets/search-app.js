@@ -1,4 +1,4 @@
-import { searchTopics } from '/assets/search-core.mjs?v=20261212';
+import { searchTopics } from '/assets/search-core.mjs?v=20261212b';
 
 const input = document.getElementById('site-search-input');
 const results = document.getElementById('search-results');
@@ -8,7 +8,7 @@ let timer;
 
 function index() {
   if (!indexPromise) {
-    indexPromise = fetch('/search-index.json?v=20261212')
+    indexPromise = fetch('/search-index.json?v=20261212b')
       .then(response => {
         if (!response.ok) throw new Error('index unavailable');
         return response.json();

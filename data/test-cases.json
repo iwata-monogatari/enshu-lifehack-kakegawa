@@ -39,5 +39,16 @@
   {"query": "引越し 水道", "expectedHrefIncludesAny": ["/life/start-living/water-start-stop-fees/"]},
   {"query": "会計年度任用職員", "expectedHrefIncludesAny": ["/life/work-life/job-recruitment/"]},
   {"query": "年末年始 ごみ", "expectedHrefIncludesAny": ["/kurashi-calendar/"]},
-  {"query": "実家カルテ", "expectedHrefIncludesAny": ["/life/housing/sell-house/"]}
+  {"query": "実家カルテ", "expectedHrefIncludesAny": ["/life/housing/sell-house/"]},
+  {"query": "掛川の空き家を売りたい", "top": 1, "expectedHrefIncludesAny": ["/life/housing/sell-house/"], "excludedHrefs": ["/life/troubles-consult/farmland/sell-or-rent/"]},
+  {"query": "掛川市で相続した実家を売りたい", "top": 1, "expectedHrefIncludesAny": ["/life/housing/sell-house/"], "excludedHrefs": ["/life/troubles-consult/farmland/sell-or-rent/"]},
+  {"query": "親の家を売却したい", "top": 1, "expectedHrefIncludesAny": ["/life/housing/sell-house/"]},
+  {"query": "掛川で農地を売りたい", "top": 1, "expectedHrefIncludesAny": ["/life/troubles-consult/farmland/sell-or-rent/"], "excludedHrefs": ["/life/housing/sell-house/"]},
+  {"query": "畑の売却", "top": 1, "expectedHrefIncludesAny": ["/life/troubles-consult/farmland/sell-or-rent/"]},
+  {"query": "掛川市役所 何時まで", "top": 1, "expectedHrefIncludesAny": ["/guide/counter/"]},
+  {"query": "掛川のごみ収集日", "top": 1, "expectedHrefIncludesAny": ["/kurashi-calendar/"]},
+  {"query": "掛川の空き家を解体したい", "top": 1, "expectedHrefIncludesAny": ["/life/housing/vacant-house/"]},
+  {"query": "実家を片づけたい", "top": 1, "expectedHrefIncludesAny": ["/life/housing/clean-parents-house/"]},
+  {"query": "親の家の片付け", "top": 1, "expectedHrefIncludesAny": ["/life/housing/clean-parents-house/"]},
+  {"query": "掛川市立図書館", "top": 1, "expectedHrefIncludesAny": ["/life/play-out/visit-library/"]}
 ]
