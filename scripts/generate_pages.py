@@ -303,6 +303,8 @@ def main():
         out_base = ROOT if verified else STAGING_DIR
         out_path = out_base / rel / "index.html"
         out_path.parent.mkdir(parents=True, exist_ok=True)
+        from finish_life import finish
+        html = finish(html, item["href"].strip("/").removeprefix("life/"))
         out_path.write_text(with_guide_photo(item["href"], html), encoding="utf-8", newline="\n")
         if verified:
             n_published += 1

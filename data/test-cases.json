@@ -24,5 +24,20 @@
   {"query": "通学区", "expectedHrefIncludesAny": ["/life/education/school-zones/"]},
   {"query": "年末年始 ごみ 収集日", "expectedHrefIncludesAny": ["/guide/garbage/"]},
   {"query": "正月 ごみ 収集日", "expectedHrefIncludesAny": ["/guide/garbage/"]},
-  {"query": "年末 環境資源ギャラリー 持ち込み 予約", "expectedHrefIncludesAny": ["/guide/garbage/"]}
+  {"query": "年末 環境資源ギャラリー 持ち込み 予約", "expectedHrefIncludesAny": ["/guide/garbage/"]},
+  {"query": "大須賀　ゴミ", "expectedHrefIncludesAny": ["/kurashi-calendar/"]},
+  {"query": "大東 ごみの日", "expectedHrefIncludesAny": ["/kurashi-calendar/"]},
+  {"query": "暮らしカレンダー", "expectedHrefIncludesAny": ["/kurashi-calendar/"]},
+  {"query": "夜間 子供", "expectedHrefIncludesAny": ["/guide/urgent/"]},
+  {"query": "掛川市 実家じまい", "expectedHrefIncludesAny": ["/life/housing/clean-parents-house/"]},
+  {"query": "掛川市 空家 売却", "expectedHrefIncludesAny": ["/life/housing/sell-house/"]},
+  {"query": "家庭ごみ", "expectedHrefIncludesAny": ["/guide/garbage/"]},
+  {"query": "市営住宅 保証人", "expectedHrefIncludesAny": ["/life/housing/municipal-housing/"]},
+  {"query": "子ども　救急", "expectedHrefIncludesAny": ["/guide/urgent/"]},
+  {"query": "＃７１１９", "expectedHrefIncludesAny": ["/guide/urgent/"]},
+  {"query": "休日当番医", "expectedHrefIncludesAny": ["/guide/urgent/"]},
+  {"query": "引越し 水道", "expectedHrefIncludesAny": ["/life/start-living/water-start-stop-fees/"]},
+  {"query": "会計年度任用職員", "expectedHrefIncludesAny": ["/life/work-life/job-recruitment/"]},
+  {"query": "年末年始 ごみ", "expectedHrefIncludesAny": ["/kurashi-calendar/"]},
+  {"query": "実家カルテ", "expectedHrefIncludesAny": ["/life/housing/sell-house/"]}
 ]

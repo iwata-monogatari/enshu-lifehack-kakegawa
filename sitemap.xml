@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<url><loc>https://kakegawa.enshu-lifehack.com/</loc>
+<url><loc>https://kakegawa.enshu-lifehack.com/</loc><lastmod>2026-12-12</lastmod>
   <image:image><image:loc>https://kakegawa.enshu-lifehack.com/assets/discover-photos/castle-960.webp</image:loc></image:image>
 </url>
 <url><loc>https://kakegawa.enshu-lifehack.com/terms/</loc></url>
@@ -259,14 +259,14 @@
 <url><loc>https://kakegawa.enshu-lifehack.com/guide/counter/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/guide/disaster/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/guide/food/</loc></url>
-<url><loc>https://kakegawa.enshu-lifehack.com/guide/garbage/</loc></url>
+<url><loc>https://kakegawa.enshu-lifehack.com/guide/garbage/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/guide/history/</loc></url>
-<url><loc>https://kakegawa.enshu-lifehack.com/guide/housing/</loc></url>
-<url><loc>https://kakegawa.enshu-lifehack.com/guide/moving/</loc></url>
+<url><loc>https://kakegawa.enshu-lifehack.com/guide/housing/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://kakegawa.enshu-lifehack.com/guide/moving/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/guide/parenting/</loc></url>
-<url><loc>https://kakegawa.enshu-lifehack.com/guide/updates/</loc></url>
+<url><loc>https://kakegawa.enshu-lifehack.com/guide/updates/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/guide/urgent/</loc></url>
-<url><loc>https://kakegawa.enshu-lifehack.com/guide/visit/</loc></url>
+<url><loc>https://kakegawa.enshu-lifehack.com/guide/visit/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/guide/water-bill-relief/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/education/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/education/after-school-club/</loc></url>
@@ -331,13 +331,13 @@
 <url><loc>https://kakegawa.enshu-lifehack.com/life/housing/build-house/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/housing/buy-house/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/housing/clean-parents-house/</loc></url>
-<url><loc>https://kakegawa.enshu-lifehack.com/life/housing/earthquake-demolition/</loc></url>
-<url><loc>https://kakegawa.enshu-lifehack.com/life/housing/municipal-housing/</loc></url>
+<url><loc>https://kakegawa.enshu-lifehack.com/life/housing/earthquake-demolition/</loc><lastmod>2026-12-12</lastmod></url>
+<url><loc>https://kakegawa.enshu-lifehack.com/life/housing/municipal-housing/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/housing/property-tax/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/housing/public-housing-consultation/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/housing/rent-house/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/housing/sell-house/</loc></url>
-<url><loc>https://kakegawa.enshu-lifehack.com/life/housing/vacant-house/</loc></url>
+<url><loc>https://kakegawa.enshu-lifehack.com/life/housing/vacant-house/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/living-soon/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/living-soon/about-kakegawa/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/living-soon/bus-license-return/</loc></url>
@@ -372,7 +372,7 @@
 <url><loc>https://kakegawa.enshu-lifehack.com/life/play-out/rent-public-facilities/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/play-out/sports-facilities/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/play-out/swimming-pools/</loc></url>
-<url><loc>https://kakegawa.enshu-lifehack.com/life/play-out/visit-library/</loc></url>
+<url><loc>https://kakegawa.enshu-lifehack.com/life/play-out/visit-library/</loc><lastmod>2026-12-12</lastmod></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/start-living/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/start-living/bulky-garbage-dropoff/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/start-living/certificates/</loc></url>
@@ -423,5 +423,5 @@
 <url><loc>https://kakegawa.enshu-lifehack.com/life/work-life/tax-certificates/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/work-life/tax-guide/</loc></url>
 <url><loc>https://kakegawa.enshu-lifehack.com/life/work-life/tax/</loc></url>
-<url><loc>https://kakegawa.enshu-lifehack.com/kurashi-calendar/</loc><lastmod>2026-12-02</lastmod></url>
+<url><loc>https://kakegawa.enshu-lifehack.com/kurashi-calendar/</loc><lastmod>2026-12-12</lastmod></url>
 </urlset>

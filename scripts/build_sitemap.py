@@ -29,7 +29,16 @@ def main():
     ledger = json.loads((ROOT / 'data/topics_master.json').read_text(encoding='utf-8'))
     guides = json.loads((ROOT / 'data/refresh-guides.json').read_text(encoding='utf-8'))
     articles = json.loads((ROOT / 'data/local-search-topics.json').read_text(encoding='utf-8'))
-    urls = ['/', '/terms/'] + sorted({t['href'] for t in ledger + guides + articles})
+    extra = json.loads((ROOT / 'data/search-extras.json').read_text(encoding='utf8'))['pages']
+    urls = ['/', '/terms/'] + sorted({t['href'] for t in ledger + guides + articles + extra})
+    previous = ROOT / 'sitemap.xml'
+    dates = {}
+    if previous.is_file():
+        from xml.etree import ElementTree
+        for entry in ElementTree.parse(previous).getroot():
+            changed = entry.findtext('{*}lastmod')
+            if changed:
+                dates[entry.findtext('{*}loc')] = changed
     lines = ['<?xml version="1.0" encoding="UTF-8"?>',
              '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" '
              'xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">']
@@ -40,6 +49,8 @@ def main():
         photos_by_page[route] = list(dict.fromkeys(parser.urls))
     for route in urls:
         loc = f'<url><loc>{escape(SITE + route)}</loc>'
+        if SITE + route in dates:
+            loc += '<lastmod>' + escape(dates[SITE + route]) + '</lastmod>'
         photos = photos_by_page.get(route, [])
         if not photos:
             lines.append(loc + '</url>')

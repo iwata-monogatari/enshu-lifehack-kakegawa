@@ -1,4 +1,4 @@
-// 磐田ライフハック 検索スコアリング（構造化キーワード方式）
+// 掛川ライフハック 検索スコアリング（構造化キーワード方式）
 // title/synonyms/category/lead のみを対象にし、本文全文は評価しない。
 // ブラウザ（search-app.js）と Node（scripts/test-search.mjs）の双方から同一ロジックを import する。
 
@@ -7,7 +7,13 @@ const SHORT_QUERY_MAX = 4;
 
 export function normalizeQuery(text) {
   return (text || '')
+    .normalize('NFKC')
     .toLowerCase()
+    .replace(/[ァ-ヶ]/g, c => String.fromCharCode(c.charCodeAt(0) - 96))
+    .replace(/塵芥/g, 'ごみ')
+    .replace(/子ども|子供/g, 'こども')
+    .replace(/引っ?越(?:し)?/g, '引越')
+    .replace(/空家/g, '空き家')
     .replace(/\s+/g, '')
     .replace(/[・、，,／/]/g, '');
 }
@@ -39,7 +45,10 @@ function fieldMatchScore(fieldText, compactQuery, weight, allowNgram) {
  * @param {string} rawQuery
  */
 export function scoreItem(item, rawQuery) {
-  const compact = normalizeQuery(rawQuery);
+  // Strip the municipality only when another term specifies the intent.
+  const q = String(rawQuery || '').normalize('NFKC').trim().slice(0, 80);
+  const local = q.replace(/^掛川市(?:の)?[\s　]*(?=.+)/, '').trim() || q;
+  const compact = normalizeQuery(local);
   if (!compact) return 0;
   const isShort = compact.length <= SHORT_QUERY_MAX;
 
@@ -52,7 +61,19 @@ export function scoreItem(item, rawQuery) {
   // 短語入力時は synonyms/title の完全一致・前方一致を最優先し、lead 由来の弱いN-gram一致は使わない
   const leadScore = fieldMatchScore(item.lead, compact, WEIGHTS.lead, !isShort);
 
-  return synonymScore + titleScore + categoryScore + leadScore;
+  // Do not reward a coincidental two-character fragment over a multi-word match.
+  const fields = [item.title, ...(item.synonyms || []), item.category, item.lead].map(normalizeQuery);
+  const tokens = local.split(/[\s、,／/]+/).map(normalizeQuery).filter(Boolean);
+  const exact = fields.slice(0, 1 + (item.synonyms || []).length).some(s => s === compact);
+  const all = tokens.length > 1 && tokens.every(word => fields.some(s => s.includes(word)));
+  const total = synonymScore + titleScore + categoryScore + leadScore;
+  if (exact) return total + 22;
+  if (all) return total + 14;
+  if (!fields.some(s => s.includes(compact))) {
+    if (tokens.length > 1 && !tokens.some(word => fields.some(s => s.includes(word)))) return 0;
+    return total * 0.47;
+  }
+  return total;
 }
 
 /**

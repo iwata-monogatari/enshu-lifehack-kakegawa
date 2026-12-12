@@ -1,0 +1,137 @@
+/* Kakegawa — put the tasks people come for next to the castle, before the galleries. */
+body.hub.home {background:#f8f8f3;--leaf:#174e40;--green-d:#174e40;--line:#cddbd0}
+body.hub.home .wrap {max-width:1152px}
+body.home .skip-link {position:absolute;left:10px;top:-160px;padding:12px;background:#fff;z-index:4}
+body.home .skip-link:focus {top:6px}
+body.hub.home .logo {color:#fff;letter-spacing:.04em}
+body.hub.home header.site .wrap {padding-block:13px}
+body.hub.home .guide-nav .wrap {padding-block:0;gap:0 28px;align-items:center}
+body.hub.home .guide-nav a {display:inline-flex;align-items:center;min-height:46px;font-size:14px;line-height:1.3}
+body.hub.home .guide-nav a:last-child {color:#973520}
+body.hub.home .notice {background:transparent;border:0;color:#455d54}
+body.hub.home .notice .wrap {padding-block:8px;font-size:13px}
+body.hub.home .notice a {text-underline-offset:.25em;text-decoration:underline}
+body.hub.home main {padding-top:2px}
+body.hub.home .task-cover {display:grid;grid-template-columns:minmax(0,1.09fr) minmax(0,1fr);align-items:stretch;overflow:hidden;border-radius:20px;background:#e9f1e7;border:1px solid #d5e1d6}
+.task-intro {padding:clamp(22px,3vw,40px);align-self:center;min-width:0}
+body.hub.home .task-cover .eyebrow,body.hub.home .eyebrow {color:#48664c;margin:0 0 8px;font-size:12px}
+body.hub.home .task-cover h1 {font-size:clamp(28px,3.12vw,40px);line-height:1.35;color:#123e33;margin:0 0 10px;letter-spacing:.02em}
+body.hub.home .task-cover .lead {font-size:15px;line-height:1.75;color:#344f43;margin:0}
+body.hub.home .task-cover .home-hero-photo {position:relative;min-height:310px;display:flex;flex-direction:column;background:#fff}
+body.hub.home .task-cover .home-hero-photo>a {display:block;flex:1;position:relative;border-radius:0}
+body.hub.home .task-cover .home-hero-photo img {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 46%}
+body.hub.home .task-cover .home-hero-photo figcaption {padding:8px 12px;font-size:11px;align-items:baseline;gap:4px 10px}
+body.hub.home .task-cover .hero-photo-place {font-size:12px}
+body.hub.home .task-cover figcaption a {text-decoration:underline}
+body.hub.home .task-cover .home-hero-photo>a:focus-visible {outline-offset:-5px}
+body.hub.home .site-search {margin:19px 0 0;padding:0;background:none;border:0}
+body.hub.home .site-search label {font-size:14px;font-weight:700;letter-spacing:.04em;margin-bottom:5px}
+body.hub.home .search-row {grid-template-columns:minmax(0,1fr) auto;gap:6px}
+body.hub.home .search-row input {min-width:0;width:100%;border:1px solid #819f90;min-height:50px;border-radius:9px;background:white;color:#153b30;scroll-margin-top:80px}
+body.hub.home .search-row button {border-radius:9px;background:var(--leaf);min-height:50px;cursor:pointer;font-size:16px;padding-inline:19px}
+body.hub.home .search-row button:hover {background:#093b31}
+body.hub.home .search-results {scroll-margin-top:20px}
+body.hub.home .search-results h2 {font-size:17px;border:0;padding:0;margin:12px 0 6px}
+body.hub.home .search-results ul {grid-template-columns:repeat(2,minmax(0,1fr))}
+body.hub.home .search-hit {height:100%;padding:13px 14px;background:#fff;line-height:1.55}
+body.hub.home .search-hit:hover {background:#f1f7ec;border-color:#437d66}
+body.hub.home .search-hit span strong {font-size:15px}
+body.hub.home .search-results button {cursor:pointer;border-radius:8px;border:1px solid #507768;font:inherit;background:white;color:var(--leaf);padding:8px 14px;justify-self:start}
+body.hub.home .search-results p {margin:6px 0}
+body.hub.home .search-results a:not(.search-hit) {text-decoration:underline}
+body.hub.home .task-links {display:flex;gap:6px;flex-wrap:wrap;margin:12px 0 0}
+body.hub.home .task-links a {font-size:14px;background:#fff;display:inline-flex;justify-content:center;align-items:center;min-height:42px;line-height:1.3;padding:8px 13px;border:1px solid #b5cebe;border-radius:8px;font-weight:700}
+body.hub.home .home-calendar {display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;padding:12px 18px;background:#fff;border:1px solid #c2d6c8;border-left:5px solid var(--leaf);border-radius:10px;margin:16px 0 4px;gap:4px 18px}
+body.hub.home .home-calendar>a {display:flex;gap:10px;align-items:center;min-height:44px;font-size:18px;font-weight:800}
+body.hub.home .home-calendar>a span {font-size:23px}
+body.hub.home .home-calendar nav {display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap}
+body.hub.home .home-calendar nav a {display:flex;align-items:center;min-height:44px;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:4px}
+body.hub.home :is(.refresh-section,#category-links,.local-finder) {margin:36px 0;scroll-margin-top:12px}
+body.hub.home #quick-start {margin:27px 0 32px!important}
+body.hub.home #quick-start h2 {margin:0 0 12px;font-size:22px}
+body.hub.home .quick-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+body.hub.home .quick-grid>a {min-width:0;align-content:center;padding:16px 19px;gap:2px 12px;grid-template-columns:32px minmax(0,1fr);color:#184a3d}
+body.hub.home .quick-grid>a:hover {box-shadow:0 2px 0 #cdd9c9}
+body.hub.home .quick-grid small {color:#4d625a;font-size:13px;line-height:1.55}
+body.hub.home .quick-grid strong {line-height:1.55}
+body.hub.home .news-grid {grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+body.hub.home .news-grid article {padding:18px}
+body.hub.home .news-grid article[hidden] {display:none}
+body.hub.home .news-grid article p {margin:6px 0;line-height:1.75}
+body.hub.home .news-grid article .date-line {font-size:13px;color:#7e451f;font-weight:700}
+body.hub.home .news-grid h3 a {text-decoration:underline;text-underline-offset:.22em}
+body.hub.home .news-grid article p.mini a {font-size:13px;text-decoration:underline;text-underline-offset:.2em}
+body.hub.home .local-finder .finder-card {color:white}
+body.hub.home .photo-nav,body.hub.home .more-guides {display:flex;flex-wrap:wrap;gap:4px 20px}
+body.hub.home :is(.photo-nav,.more-guides) a {display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;text-decoration:underline;text-underline-offset:.22em}
+body.hub.home .subitems a {min-height:44px;font-size:15px;text-underline-offset:.22em}
+body.hub.home #weekend-events {background:#fff;border:1px solid #d2dfd6;padding:18px 22px;border-radius:14px}
+body.hub.home #weekend-events a {text-decoration:underline;text-underline-offset:.25em}
+body.hub.home #weekend-events li {margin-bottom:12px}
+@media(max-width:960px){
+  body.hub.home .task-cover {grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}
+  body.hub.home .news-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+  body.hub.home .quick-grid>a {grid-template-columns:26px minmax(0,1fr);padding:14px 10px;gap:3px 7px}
+  body.hub.home .quick-grid strong {font-size:15px}
+  body.hub.home .task-links a {font-size:13px;padding:8px 9px}
+}
+@media(max-width:760px){
+  body.hub.home .wrap {padding-inline:14px}
+  body.hub.home header.site .wrap {padding:10px 14px}
+  body.hub.home .guide-nav .wrap {gap:0;justify-content:space-between}
+  body.hub.home .guide-nav a {font-size:clamp(11px,3.25vw,14px);min-height:44px;padding-inline:1px}
+  body.hub.home .notice .wrap {font-size:12px;line-height:1.55}
+  body.hub.home .task-cover {grid-template-columns:1fr;border-radius:15px}
+  body.hub.home .task-intro {padding:17px 15px 15px}
+  body.hub.home .task-cover h1 {font-size:clamp(21px,5.8vw,31px);margin:0 0 6px;letter-spacing:0}
+  body.hub.home .task-cover .eyebrow {margin-bottom:4px;font-size:11px}
+  body.hub.home .task-cover .lead {font-size:14px}
+  body.hub.home .site-search {margin-top:12px}
+  body.hub.home .search-row input {padding:10px;min-height:46px}
+  body.hub.home .search-row button {padding:0 14px;min-height:46px}
+  body.hub.home .task-links {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin:9px 0 0}
+  body.hub.home .task-links a {text-align:center;min-height:44px;font-size:clamp(12px,3.35vw,14px);padding:5px 1px}
+  body.hub.home .search-results ul,body.hub.home .news-grid {grid-template-columns:1fr}
+  body.hub.home .task-cover .home-hero-photo {min-height:0}
+  body.hub.home .task-cover .home-hero-photo>a {flex:auto;height:clamp(118px,36vw,205px)}
+  body.hub.home .task-cover .home-hero-photo img {object-position:50% 32%}
+  body.hub.home .task-cover .home-hero-photo figcaption {padding:6px 10px;line-height:1.55;gap:2px 7px}
+  body.hub.home .task-cover .home-hero-photo figcaption span {font-size:11px}
+  body.hub.home .home-calendar {padding:6px 12px;display:block;margin-top:12px}
+  body.hub.home .home-calendar>a {font-size:clamp(14px,4vw,18px);gap:7px}
+  body.hub.home .home-calendar nav {justify-content:space-between;gap:4px;border-top:1px solid #dae7db}
+  body.hub.home .home-calendar nav a {font-size:13px}
+  body.hub.home #quick-start {margin:23px 0 28px!important}
+  body.hub.home #quick-start h2 {font-size:20px}
+  body.hub.home .quick-grid {gap:6px}
+  body.hub.home .quick-grid>a {grid-template-columns:1fr;gap:4px;justify-items:center;text-align:center;padding:11px 3px;min-height:86px;border-radius:10px}
+  body.hub.home .quick-grid strong {font-size:clamp(12px,3.38vw,15px);line-height:1.5}
+  body.hub.home .quick-grid span {line-height:1.2;grid-row:auto;font-size:24px}
+  body.hub.home .quick-grid small {display:none}
+  body.hub.home .news-grid article {padding:14px 16px}
+  body.hub.home .news-grid article .date-line {margin-top:0}
+  body.hub.home .section-heading {gap:2px}
+  body.hub.home .section-heading h2 {margin:3px 0}
+  body.hub.home .section-heading>a {display:inline-flex;align-items:center;min-height:40px}
+  body.hub.home .subitems a {padding:10px 2px}
+}
+@media(max-width:380px){
+  body.hub.home .tag {display:none}
+  body.hub.home .wrap {padding-inline:10px}
+  body.hub.home .task-intro {padding:14px 10px}
+  body.hub.home .quick-grid strong {font-size:12px}
+  body.hub.home .home-calendar nav a {font-size:12px}
+}
+@media(max-width:335px){
+ body.hub.home .quick-grid {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* Remaining controls */
+body.hub.home [hidden] {display:none!important}
+body.hub.home details.home-guides {border-block:1px solid #c0d0c8;margin:28px 0}
+body.hub.home details.home-guides>summary {padding:17px 4px;color:var(--leaf);font-weight:800;font-size:17px}
+body.hub.home .finder-photos .finder-card strong {color:white}
+@media(max-width:760px){
+ body.hub.home .task-cover:has(+ .search-results:not(:empty)) .home-hero-photo {display:none}
+ body.hub.home .task-cover:has(+ .search-results:not(:empty)) .task-links {display:none}
+}

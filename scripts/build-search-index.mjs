@@ -32,7 +32,7 @@ function extractLead(href) {
     throw new Error(`ページファイルが見つかりません: ${href} -> ${filePath}`);
   }
   const html = fs.readFileSync(filePath, 'utf8');
-  const m = html.match(/<p class="lead">([\s\S]*?)<\/p>/);
+  const m = html.match(/<p class="(?:kc-)?lead">([\s\S]*?)<\/p>/);
   if (!m) {
     console.warn(`[warn] leadが見つかりません（空扱い）: ${href}`);
     return '';
@@ -44,12 +44,13 @@ function main() {
   const topicsMaster = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/topics_master.json'), 'utf8'));
   const guides = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/refresh-guides.json'), 'utf8'));
   const articles = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/local-search-topics.json'), 'utf8'));
-  const searchIndex = [...topicsMaster, ...guides, ...articles].map((topic) => ({
+  const extra = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/search-extras.json'), 'utf8'));
+  const searchIndex = [...topicsMaster, ...guides, ...articles, ...extra.pages].map((topic) => ({
     href: topic.href,
     icon: topic.icon,
     title: topic.title,
     category: topic.category,
-    synonyms: topic.synonyms || [],
+    synonyms: [...new Set([...(topic.synonyms || []), ...(extra.synonyms[topic.href] || [])])],
     lead: extractLead(topic.href),
   }));
 

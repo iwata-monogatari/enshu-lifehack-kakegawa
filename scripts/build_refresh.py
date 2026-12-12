@@ -4,6 +4,7 @@ Run before inject_parts, build-search-index and build_sitemap. No network needed
 """
 import json,re,html
 from datetime import date
+from notices import home_news, updates_body, toc
 from generate_pages import load_content_map, quick_answer_html
 from pathlib import Path
 from local_articles import build_local_articles, load_articles, update_guide_body
@@ -25,22 +26,8 @@ priority_life_pages={
 articles=load_articles()
 build_local_articles(articles)
 esc=html.escape
-notice_guides={
- '1215418':('/guide/water-bill-relief/','減免額と請求額の見方'),
- '61559':('/life/housing/municipal-housing/','市営住宅の募集と申込み'),
- '946824':('/life/play-out/visit-library/','市立図書館の利用案内'),
- '1229789':('/guide/visit/','掛川の歴史まちづくり'),
- '1201970':('/life/start-living/water-start-stop-fees/','水道の開始・中止の申込み'),
- '458842':('/guide/parenting/','保育園の入園手続き'),
- '554709':('/life/play-out/sports-facilities/','学校体育施設の予約'),
- '1186448':('/guide/food/','掛川茶の募集と案内'),
- '1113715':('/guide/counter/','市役所の窓口時間と証明書'),
- '324185':('/life/education/after-school-club/','学童保育の申込み'),
-}
+notice_guides={'1215418':('/guide/water-bill-relief/','減免額と請求額の見方')}
 def link(u,t):return '<a href="'+esc(u,quote=True)+'">'+esc(t)+'</a>'
-def notice_guide(source):
- return notice_guides.get(Path(source).stem)
-
 def date_label(value):
  day=date.fromisoformat(value)
  return f"{day.year}年{day.month}月{day.day}日"
@@ -64,22 +51,17 @@ for g in guides:
 <p class="editorial-note">掛川市の公式サイトではありません。個別の申請条件・営業日・受付状況は、各項目の公式リンクで確認してください。</p>'''
  body=update_guide_body(g, articles)
  if g['href'] == '/guide/updates/':
-  notices = []
-  for period, status, title, summary, source in news:
-   related_notice = notice_guide(source)
-   follow = ' ／ '+link(*related_notice) if related_notice else ''
-   notices.append(
-    '<section class="guide-section"><h2>'+esc(title)+'</h2>'
-    '<p class="date-line">'+esc(period)+' <span class="badge">'+esc(status)+'</span></p>'
-    '<p>'+esc(summary)+'</p><p class="source-links">'+link(source,'掛川市の公式案内')+follow+'</p></section>'
-   )
-  body=''.join(notices)+body
+  body=updates_body(news[:4])+g.get('seasonal','')+updates_body(news[4:])+body
+  page=page.replace('公式情報確認：','主な日程の更新：')
+ if 'data-until' in body:
+  page=page.replace('</head>', '<script defer src="/assets/notice-status.js?v=20261212"></script></head>', 1)
  local_guide=g['href'] in ('/guide/visit/', '/guide/food/')
  if local_guide:
   page=page.replace('</head>', '<link rel="stylesheet" href="/assets/local-articles.css?v=1"></head>', 1)
  headings=re.findall(r'<h2>(.*?)</h2>',body)
  for i,h in enumerate(headings):body=body.replace('<h2>'+h+'</h2>','<h2 id="section-'+str(i+1)+'">'+h+'</h2>',1)
- page+='<nav class="guide-toc" aria-label="このページの目次"><b>このページでわかること</b><ol>'+''.join('<li>'+link('#section-'+str(i+1),h)+'</li>' for i,h in enumerate(headings))+'</ol></nav>'+body
+ if g['href']=='/guide/updates/':page+=toc(body)+body
+ else:page+='<nav class="guide-toc" aria-label="このページの目次"><b>このページでわかること</b><ol>'+''.join('<li>'+link('#section-'+str(i+1),h)+'</li>' for i,h in enumerate(headings))+'</ol></nav>'+body
  page+='<section class="guide-section"><h2>ほかのガイドへ</h2><div class="guide-grid">'+''.join(card(x) for x in related)+'</div></section>'
  if g['href'] != '/guide/visit/':
   page+='<p class="check-storage">チェック機能はこの端末のブラウザーにのみ保存されます。個人情報の送信や手続きの申請は行いません。共有端末では使い終わったらチェックを解除してください。</p>'
@@ -91,45 +73,12 @@ home=ROOT/'index.html';s=home.read_text(encoding='utf8')
 home_title = '掛川ライフハック｜暮らし・子育て・手続き・観光の地域ガイド'
 home_description = '掛川市の暮らし・子育て・介護・引っ越しと、お茶・城下町・大東・大須賀のお出かけを案内。公式情報の変更、受付状況、チェックリスト、地区別の相談先を整理する非公式ガイドです。'
 hero_image_path = '/assets/discover-photos/castle-960.webp'
-hero='''<section class="hero refresh-hero"><div><p class="eyebrow">KAKEGAWA · LIFE & LOCAL GUIDE</p><h1>掛川の暮らしに、<br>頼れる入口を。</h1><p class="lead">手続きも、子育ても、次の休日も。<br>掛川・大東・大須賀の情報を、暮らしの場面から探せます。</p><div class="hero-links">'''+link('#quick-start','困りごとから探す')+link('/guide/visit/','掛川を訪ねる')+link('#community-gallery','昔の掛川を写真で見る')+'''</div><p class="date-line">お知らせ確認 <time datetime="2026-11-24">2026年11月24日</time></p></div>
-<figure class="home-hero-photo">
-<a href="/discover/kakegawajyo/"><img src="'''+hero_image_path+'''" srcset="/assets/discover-photos/castle-480.webp 480w, /assets/discover-photos/castle-960.webp 960w" sizes="(max-width: 700px) calc(100vw - 76px), (max-width: 1050px) 45vw, 460px" width="960" height="640" fetchpriority="high" alt="石垣の上に建つ掛川城の木造復元天守"></a>
-<figcaption><span class="hero-photo-place">掛川城の木造復元天守</span><span>写真：<a href="https://www.city.kakegawa.shizuoka.jp/opendata/dataset/11540.html">掛川市オープンデータ</a>（<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>、縮小・WebP変換）</span></figcaption>
-</figure></section>'''
-s=re.sub(r'<section class="hero(?: refresh-hero)?">.*?</section>',lambda _:hero,s,count=1,flags=re.S)
 s=re.sub(r'<title>.*?</title>',f'<title>{esc(home_title)}</title>',s,count=1)
 s=re.sub(r'<meta name="description" content="[^"]*">',f'<meta name="description" content="{esc(home_description,quote=True)}">',s,count=1)
-quick='<section id="quick-start" class="refresh-section"><p class="eyebrow">START HERE</p><h2>今、知りたいことから</h2><div class="quick-grid">'+''.join('<a href="'+guides[i]['href']+'"><span aria-hidden="true">'+guides[i]['icon']+'</span><strong>'+label+'</strong><small>'+desc+'</small></a>' for i,label,desc in [(0,'引っ越し・移住','水道・住所変更・地区選び'),(1,'子育て・入園','手当・医療費・園の申請'),(4,'親の介護','地区別の相談先・認定'),(3,'ごみ・片付け','区域別カレンダー・リユース'),(7,'市役所・証明書','窓口時間・コンビニ交付'),(5,'住まい・空き家','住宅募集・耐震・解体'),(8,'防災・避難','住所のリスクと家族の準備'),(6,'おくやみ','予約・持ち物・相続'),(2,'急な病気・けが','救急相談と診療時間')])+'</div></section>'
-updates='<section class="refresh-section"><div class="section-heading"><div><p class="eyebrow">2026年11月24日確認</p><h2>いま確認したい変更・お知らせ</h2></div>'+link('/guide/updates/','すべてのお知らせ →')+'</div><div class="news-grid">'+''.join('<article><span class="badge">'+n[1]+'</span><p class="date-line">'+n[0]+'</p><h3>'+link((notice_guide(n[4]) or (n[4],))[0],n[2])+'</h3><p>'+n[3]+'</p><p class="mini">'+link(n[4],'掛川市の公式発表')+'</p></article>' for n in news[:6])+'</div><p class="mini">確認日現在の情報です。申込み・来訪前はリンク先の最新発表をご確認ください。</p></section>'
-history_card={'href':'/guide/history/','icon':'🏯','title':'掛川の歴史・文化','lead':'掛川三城、日坂宿と旧東海道、横須賀の町並み、寺社や美術館の背景を読む。'}
-explore='<section class="refresh-section explore"><h2>掛川の観光・歴史・お茶を知る</h2><div class="guide-grid">'+''.join(card(g) for g in [guides[9],history_card,guides[10]])+'</div><p>'+link('/guide/visit/#local-articles',f'観光・歴史・特産品の全{len(articles)}記事を探す')+'</p></section>'
-allguides='<section class="refresh-section"><p class="eyebrow">PRACTICAL GUIDES</p><h2>手順と準備を、ひとつのページで</h2><p>持ち物や順序に迷ったら、ガイド内のチェックリストを使えます。</p><div class="guide-grid">'+''.join(card(g) for g in guides if g['href'] not in ['/guide/visit/','/guide/food/'])+'</div></section>'
-faq='<section class="refresh-section home-faq"><h2>よくある質問</h2>'+''.join('<details><summary>'+q+'</summary><p>'+answer+' '+link(url,'詳しく確認する')+'</p></details>' for q,answer,url in [
-('市役所は何時までですか？','通常窓口は2026年11月2日から9:00〜16:30。電話は8:30〜17:15で、対象外施設・木曜夜間の扱いは個別に確認が必要です。','/guide/counter/'),
-('水道はネットで開始できますか？','市の11月20日発表では、開始・中止・変更のオンライン手続きは停止中です。平日の電話または窓口をご利用ください。','/guide/moving/'),
-('2027年4月の入園はこれから申し込めますか？','当初受付は10月30日に終了しました。未申請の方はこども保育支援課へ相談してください。','/guide/parenting/'),
-('休日の午後に歯科を受診できますか？','小笠掛川急患診療所の歯科は休日の午前のみです。午後と平日夜間は歯科診療がありません。','/guide/urgent/'),
-('ごみの日は市内で同じですか？','掛川区域と大東・大須賀区域のカレンダーを選び、さらに自分の地区の収集日を確認してください。','/guide/garbage/'),
-('親の介護はどこに相談しますか？','親の住所を担当する地域包括支援センターへ。市内5窓口の担当地区・電話番号を掲載しています。','/guide/care/'),
-('チェックした情報は送信されますか？','チェックの状態だけを利用中のブラウザー内に保存します。名前や病歴を入力する欄はなく、申請・予約の代わりにはなりません。','/guide/moving/')])+'</section>'
-method='<section class="refresh-section editorial-note"><h2>情報の確認について</h2><p>2026年11月24日に、水道基本料金の減免、市営住宅の先着受付、図書館のオンラインサービス休止などを市の公式案内と照合しました。手続きページでは項目ごとの確認日と出典をご覧いただけます。</p><p>市内すべての店舗・イベントの営業や受付をリアルタイムで保証するものではありません。</p></section>'
-frequent_links=[
- ('/life/start-living/garbage-sorting-calendar/','地区別ごみ収集カレンダー'),
- ('/life/start-living/certificates/','住民票などのコンビニ交付'),
- ('/life/education/after-school-club/','学童保育の申込み'),
- ('/life/education/school-zones/','住所から小・中学校の通学区を調べる'),
- ('/life/troubles-consult/living-costs-trouble/','生活費・家計の相談先'),
- ('/life/living-soon/transportation/','掛川のバス・電車'),
- ('/discover/kakegawajyo/','掛川城の開館時間・アクセス'),
- ('/discover/kakegawa-three-castles/','掛川三城の巡り方'),
-]
-frequent='<nav class="refresh-section editorial-note" aria-labelledby="frequent-guide-links"><h2 id="frequent-guide-links">よく使う案内</h2><ul>'+''.join('<li>'+link(*item)+'</li>' for item in frequent_links)+'</ul></nav>'
-block='<!-- REFRESH:START -->'+quick+updates+frequent+explore+'<!-- REFRESH:END -->'
-if '<!-- REFRESH:START -->' in s:s=re.sub(r'<!-- REFRESH:START -->.*?<!-- REFRESH:END -->',lambda _:block,s,flags=re.S)
-else:s=s.replace('<section id="category-links">',block+'<section id="category-links">',1)
-bottom='<!-- GUIDES:START -->'+allguides+faq+method+'<!-- GUIDES:END -->'
-if '<!-- GUIDES:START -->' in s:s=re.sub(r'<!-- GUIDES:START -->.*?<!-- GUIDES:END -->',lambda _:bottom,s,flags=re.S)
-else:s=re.sub(r'<section class="updates">.*?</section>',lambda _:bottom,s,count=1,flags=re.S)
+quick='<section id="quick-start" class="refresh-section"><h2>困りごとから探す</h2><div class="quick-grid">'+''.join('<a href="'+guides[i]['href']+'"><span aria-hidden="true">'+guides[i]['icon']+'</span><strong>'+label+'</strong><small>'+desc+'</small></a>' for i,label,desc in [(0,'引っ越し・移住','水道・住所変更・地区選び'),(1,'子育て・入園','手当・医療費・園の申請'),(4,'親の介護','地区別の相談先・認定'),(3,'ごみ・片付け','区域別カレンダー・リユース'),(7,'市役所・証明書','窓口時間・コンビニ交付'),(5,'住まい・空き家','市営住宅・実家の売却・解体'),(8,'防災・避難','住所のリスクと家族の準備'),(6,'おくやみ','予約・持ち物・相続'),(2,'急病・けが','救急相談と診療時間')])+'</div></section>'
+block='<!-- REFRESH:START -->'+quick+home_news(news)+'<!-- REFRESH:END -->'
+s=re.sub(r'<!-- REFRESH:START -->.*?<!-- REFRESH:END -->',lambda _:block,s,count=1,flags=re.S)
+# The calendar, gallery, weekend widget and editorial FAQ are maintained separately.
 home_share_fields = {
  'og:type': 'website',
  'og:locale': 'ja_JP',
@@ -161,6 +110,12 @@ for note in json.loads((ROOT/'data/current-notes.json').read_text(encoding='utf8
  if note['href'] == '/life/education/after-school-club/':
   extra+=' ／ '+link('https://www.city.kakegawa.shizuoka.jp/gyosei/docs/919599.html','2027年度の入所申込書類')
  block='<!-- CURRENT:START --><aside class="verified-update"><h2>'+date_label(note['date'])+'確認の変更・補足</h2><p>'+esc(note['text'])+'</p><p>'+link(note['source'],'公式案内で確認する')+extra+' ／ '+link('/guide/'+note['guide']+'/','手順と準備をまとめて見る')+'</p></aside><!-- CURRENT:END -->'
+ if note.get('until'):
+  block=block.replace('<aside class="verified-update">','<aside class="verified-update" data-until="'+note['until']+'" data-hide-expired>')
+  if 'notice-status.js' not in s:
+   s=s.replace('</head>', '<script defer src="/assets/notice-status.js?v=20261212"></script></head>',1)
+ for tel in ('053-455-0025','0537-21-1715','0537-21-1209'):
+  block=block.replace('（'+tel+'）','（'+link('tel:'+tel.replace('-',''),tel)+'）')
  if '<!-- CURRENT:START -->' in s:s=re.sub(r'<!-- CURRENT:START -->.*?<!-- CURRENT:END -->',lambda _:block,s,flags=re.S)
  else:
   pos=s.find('</section>',s.find('<section class="hero"'))+len('</section>')

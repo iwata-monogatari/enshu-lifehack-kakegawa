@@ -17,7 +17,8 @@ class Page(HTMLParser):
 ledger=json.loads((R/'data/topics_master.json').read_text(encoding='utf8'))
 guides=json.loads((R/'data/refresh-guides.json').read_text(encoding='utf8'))
 articles=json.loads((R/'data/local-search-topics.json').read_text(encoding='utf8'))
-paths=['/','/terms/']+[x['href'] for x in ledger+guides+articles]
+extra=json.loads((R/'data/search-extras.json').read_text(encoding='utf8'))['pages']
+paths=['/','/terms/']+[x['href'] for x in ledger+guides+articles+extra]
 errors=[];pages={}
 for path in paths:
  f=R/path.strip('/')/'index.html'
@@ -37,8 +38,13 @@ for path,page in pages.items():
   if target.endswith('/'):f=f/'index.html'
   if not f.exists():errors.append(f'broken {path} -> {ref}')
   if u.fragment and target in pages and unquote(u.fragment) not in pages[target].ids:errors.append(f'fragment {path} -> {ref}')
+ if path.startswith('/life/'):
+  text=(R/path.strip('/')/'index.html').read_text(encoding='utf8')
+  if 'life-tools.css' not in text or 'life-tools.js' not in text:errors.append('article choices '+path)
+  if text.count('data-fujigaoka-analytics="true"') != 1:errors.append('tracker '+path)
+  if sorted(re.findall(r'href="#(type-[^"]+)"',text))!=sorted(re.findall(r'id="(type-[^"]+)"',text)):errors.append('choice target '+path)
 idx=json.loads((R/'search-index.json').read_text(encoding='utf8'))
-if {x['href'] for x in idx}!={x['href'] for x in ledger+guides+articles}:errors.append('search coverage')
+if {x['href'] for x in idx}!={x['href'] for x in ledger+guides+articles+extra}:errors.append('search coverage')
 home=(R/'index.html').read_text(encoding='utf8')
 if home.count('<details class="category"')!=13:errors.append('13 categories')
 for slug in ['water-start-stop-fees','water-sewer']:

@@ -17,7 +17,7 @@ function buildCategoryHtml(cat) {
   const items = cat.items
     .map((item) => `<li><a href="${toRelative(item.url)}">${item.label}</a></li>`)
     .join('');
-  const more = `<li class="subitems-more"><a href="${toRelative(cat.url)}">この分野についてもっと詳しく見る</a></li>`;
+  const more = `<li class="subitems-more"><a href="${toRelative(cat.url)}">${cat.title}の案内をすべて見る</a></li>`;
   return (
     `<details class="category" data-id="${cat.id}">` +
     `<summary><span class="topic-icon" aria-hidden="true">${cat.emoji}</span>` +
@@ -36,9 +36,9 @@ function main() {
 
   const indexPath = path.join(ROOT, 'index.html');
   const html = fs.readFileSync(indexPath, 'utf8');
-  const re = /(<section id="category-links"><h2>[^<]*<\/h2><p class="lead">[^<]*<\/p>)<div class="cat-grid">[\s\S]*?<\/div>(<\/section>)/;
+  const re = /(<section id="category-links"><h2>[^<]*<\/h2><p class="lead">[^<]*<\/p>)<div class="(?:cat-grid|category-accordion)">[\s\S]*?<\/div>(<\/section>)/;
   if (!re.test(html)) {
-    throw new Error('category-links セクションのcat-gridが見つかりません');
+    throw new Error('category-links セクションの記事一覧が見つかりません');
   }
   const newHtml = html.replace(re, `$1${wrapped}$2`);
   fs.writeFileSync(indexPath, newHtml);
