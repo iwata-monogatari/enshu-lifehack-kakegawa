@@ -57,6 +57,10 @@ def load_articles():
                        href=f'/discover/{slug}/', sources=sources, note=note, checked=config.get('checked_overrides', {}).get(slug, config['checked']),
                        status='閉館済み' if article.get('closed') else config['status'].get(slug),
                        aliases=config['aliases'].get(slug, []))
+        article['seasonal_visits'] = [
+            (date.fromisoformat(until), heading, text, *config['source_sets'][source])
+            for until, heading, text, source in config.get('seasonal_visits', {}).get(slug, [])
+        ]
         articles[slug] = article
     if set(articles) != set(records):
         raise ValueError(f'Missing article drafts: {set(records) - set(articles)}')
@@ -202,6 +206,13 @@ def build_local_articles(articles):
         if article['note']:
             note, source_label, source_url = article['note']
             status += f'<aside class="local-notice" aria-label="確認できた利用情報">{paragraph(note)}{link(source_url, source_label)}</aside>'
+        for until, heading, text, label, url in article['seasonal_visits']:
+            year = until.year
+            status += (
+                f'<section class="guide-section" data-until="{until.isoformat()}" data-hide-expired>'
+                f'<h2>{year}年{html.escape(heading)}</h2>{paragraph(text)}'
+                f'<p>{link(url, label)}</p></section>'
+            )
         location = ''
         if article.get('address') and not article.get('closed'):
             location = f'<dl class="local-location"><dt>所在地</dt><dd>{html.escape(article["address"])}</dd></dl>'
@@ -226,7 +237,8 @@ def build_local_articles(articles):
             related.extend(a for a in articles.values() if a is not article and a not in related and a['group'] == group)
         related_list = ''.join(f'<li>{link(a["href"], a["title"])}</li>' for a in related[:4])
         body += sections('あわせて読む', f'<ul>{related_list}</ul><p>{listing}</p>')
-        write_page(href, wrap_page(title, lead, href, f'{home} / {listing}', header + status + cover + body))
+        visits_script = '<script defer src="/assets/notice-status.js?v=20261212"></script>' if article['seasonal_visits'] else ''
+        write_page(href, wrap_page(title, lead, href, f'{home} / {listing}', header + status + cover + body, visits_script))
         search.append(dict(href=href, title=title, category=group, icon=GROUP_ICONS[group],
                            synonyms=[article['name'], *article['aliases']]))
 

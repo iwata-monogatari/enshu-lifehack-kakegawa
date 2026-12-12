@@ -36,7 +36,8 @@
     "hotoku": ["大日本報徳社の公式案内", "https://www.houtokusya.com/"],
     "fruits": ["掛川市の森林果樹公園案内", "https://www.city.kakegawa.shizuoka.jp/kakekko/odekake-docs/742103.html"],
     "kore": ["これっしか処の店舗案内（観光協会）", "https://www.kakegawa-kankou.com/kanko/guide/facility_detail.php?_mfi=51"],
-    "ar": ["高天神城AR・VRの市公式案内", "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/1222506.html"]
+    "ar": ["高天神城AR・VRの市公式案内", "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/1222506.html"],
+    "castle_care": ["掛川市の史跡整備・城跡ツアー案内", "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/703426.html"]
   },
   "supplementary": {
     "kakegawajyo": ["castle", "castle_news", "tourism"], "kakegawajyogoten": ["castle", "tourism"], "takenomaru": ["castle", "tourism"], "ninomaruchasitu": ["castle", "tourism"],
@@ -47,7 +48,13 @@
     "narakokonosato": ["narakoko"], "narakokonoyu": ["narakoko_spa"], "myogajimacamp": ["myoga"], "seatopia": ["daito"], "shinrinnoyu": ["hmi", "tourism"], "tsumagoiresortsainosato": ["hmi", "tourism"],
     "bijitasenta": ["stations"], "tabista": ["stations"], "nanbukankoannai": ["stations"], "koressikadokoro": ["kore"], "kakegawacha": ["tea", "teafarm"], "chagusaba": ["teafarm", "road"], "matsugaoka": ["tourism"], "toumon-no-sato": ["tourism"]
   },
-  "checked_overrides": {"kakegawajyo": "2026-11-24"},
+  "checked_overrides": {"kakegawajyo": "2026-11-24", "takatenjinjyoato": "2026-12-13"},
+  "seasonal_visits": {
+    "takatenjinjyoato": [
+      ["2027-01-10", "1月10日（日）午後：高天神城の無料AR・VR体験会", "会場は高天神城跡ではなく、掛川市生涯学習センターです。高天神城を題材にしたVRを体験できます。体験会は無料で、同じ会場で行う掛川三城大使の就任記念イベントは別の有料企画です。", "ar"],
+      ["2027-01-30", "1月30日（土）9:00〜12:00：史跡整備と学芸員の城跡ツアー", "会場は高天神城跡。雑草や低木を取り除く作業の後、市の学芸員と城跡を歩きます。小学生以上、無料、定員30名。申し込みは1月12日（火）8:30からで、定員に達し次第終了します。", "castle_care"]
+    ]
+  },
   "visit_notes": {
     "kakegawajyo": ["2026年11月1日〜12月31日の天守閣・御殿は9:00〜16:30、最終受付16:00です。期間後は運営案内をご確認ください。", "castle_news"],
     "kakegawajyogoten": ["2026年11月1日〜12月31日は最終受付16:00、閉館16:30。", "tourism"],
