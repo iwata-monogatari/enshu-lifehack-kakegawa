@@ -40,6 +40,20 @@
     "short": "計画案への意見は電子申請や郵送などで提出できます。12月25日必着です。"
   },
   {
+    "period": "2026年12月31日〜2027年1月11日",
+    "status": "初詣・初売り",
+    "title": "掛川の初詣・初売り 2027",
+    "summary": "掛川城は元日も9時から。国安海岸の大鳥居、事任八幡宮の正月行事、道の駅とスーパーの年始営業を確認できます。",
+    "source": "https://www.kakegawa-kankou.com/news/27366/",
+    "id": "hatsumode-hatsuuri-2027",
+    "until": "2027-01-11",
+    "closed": "対象期間終了",
+    "home": true,
+    "detail": "/life/play-out/hatsumode-hatsuuri-2027/",
+    "label": "初詣・初売りの案内",
+    "sourceLabel": "掛川観光協会の年末年始の案内"
+  },
+  {
     "period": "2026年12月末〜2027年1月初め",
     "status": "地区別に確認",
     "title": "年末年始のごみ収集と持ち込み予約",
