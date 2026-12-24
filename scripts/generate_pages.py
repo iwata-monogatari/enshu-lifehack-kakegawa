@@ -296,6 +296,11 @@ def main():
 
     n_staged = n_published = n_rich = 0
     for item in items:
+        if item.get("render_mode") == "manual":
+            if item.get("status") not in PUBLISHABLE_STATUSES or not (ROOT / item["href"].strip("/") / "index.html").is_file():
+                raise ValueError(f"Invalid or missing manual page: {item['href']}")
+            n_published += 1
+            continue
         html, verified = render_page(item, city, by_category[item["category"]], content_map)
         if item["href"] in content_map:
             n_rich += 1
