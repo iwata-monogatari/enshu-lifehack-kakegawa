@@ -7296,47 +7296,53 @@
     "title": "軽自動車税の手続きは、税額区分と登録先を分けて確認する"
   },
   {
-    "href": "/life/work-life/my-number-card/",
-    "icon": "💴",
-    "title_iwata": "マイナンバーカードの手続きは、申請窓口と受取予約を先に確認する",
-    "category": "働く・暮らす",
-    "synonyms": [
-      "マイナンバーカード"
-    ],
-    "tier": "common",
-    "source_iwata": [
-      {
-        "url": "https://www.city.iwata.shizuoka.jp/kurashi_tetsuzuki/mynumber/index.html",
-        "label": "マイナンバー制度"
-      },
-      {
-        "url": "https://www.city.iwata.shizuoka.jp/kurashi_tetsuzuki/mynumber/mynumber/1009711.html",
-        "label": "申請・受取方法"
-      },
-      {
-        "url": "https://www.city.iwata.shizuoka.jp/",
-        "label": "磐田市公式サイト"
-      }
-    ],
-    "sources_kakegawa": [
-      {
-        "url": "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/922567.html",
-        "label": "マイナンバーカード窓口の事前予約制について - 掛川市",
-        "confidence": "high"
-      },
-      {
-        "url": "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/50718.html",
-        "label": "マイナンバーカード休日開庁（事前予約制） - 掛川市",
-        "confidence": "high"
-      }
-    ],
-    "facts": {},
-    "status": "machine-verified",
-    "verified_date": "2026-07-03",
-    "ai_checked_date": "2026-07-03",
-    "ai_notes": "WebSearch/WebFetchで個別に再調査・出典を精選済み（自動マッチングの誤りを修正）。大石による最終確認(human-verified)待ち。",
-    "verified_by": "machine",
-    "title": "マイナンバーカードの手続きは、事前予約制の窓口・休日開庁を活用する"
+   "href": "/life/work-life/my-number-card/",
+   "icon": "💴",
+   "title_iwata": "マイナンバーカードの手続きは、申請窓口と受取予約を先に確認する",
+   "category": "働く・暮らす",
+   "synonyms": [
+    "マイナンバーカード",
+    "マイナンバーカード 更新",
+    "マイナンバーカード 予約",
+    "マイナンバーカード 受取",
+    "大東支所 マイナンバーカード",
+    "大須賀支所 マイナンバーカード",
+    "マイナンバーカード 休日開庁"
+   ],
+   "tier": "common",
+   "source_iwata": [
+    {
+     "url": "https://www.city.iwata.shizuoka.jp/kurashi_tetsuzuki/mynumber/index.html",
+     "label": "マイナンバー制度"
+    },
+    {
+     "url": "https://www.city.iwata.shizuoka.jp/kurashi_tetsuzuki/mynumber/mynumber/1009711.html",
+     "label": "申請・受取方法"
+    },
+    {
+     "url": "https://www.city.iwata.shizuoka.jp/",
+     "label": "磐田市公式サイト"
+    }
+   ],
+   "sources_kakegawa": [
+    {
+     "url": "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/922567.html",
+     "label": "マイナンバーカード窓口の事前予約制について - 掛川市",
+     "confidence": "high"
+    },
+    {
+     "url": "https://www.city.kakegawa.shizuoka.jp/gyosei/docs/50718.html",
+     "label": "マイナンバーカード休日開庁（事前予約制） - 掛川市",
+     "confidence": "high"
+    }
+   ],
+   "facts": {},
+   "status": "machine-verified",
+   "verified_date": "2026-07-03",
+   "ai_checked_date": "2026-07-03",
+   "ai_notes": "WebSearch/WebFetchで個別に再調査・出典を精選済み（自動マッチングの誤りを修正）。大石による最終確認(human-verified)待ち。",
+   "verified_by": "machine",
+   "title": "掛川市のマイナンバーカード更新・受取｜本庁は予約制、支所は日中予約不要"
   },
   {
     "href": "/life/work-life/national-health-insurance-tax/",
